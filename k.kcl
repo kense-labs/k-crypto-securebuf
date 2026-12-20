@@ -1,6 +1,6 @@
 package {
     name = "crypto_securebuf"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0339 K 敏感缓冲区生命周期 (数据格式与安全 / 密码服务)"
