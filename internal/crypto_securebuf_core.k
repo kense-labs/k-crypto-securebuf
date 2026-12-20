@@ -1,4 +1,4 @@
-namespace core;
+namespace crypto_securebuf_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace crypto_securebuf;
 
 import std;
-import .internal.core;
+import .internal.crypto_securebuf_core;
 
 struct SecureBuf {
     mem:    u8[64] = [0; 64],
@@ -24,7 +24,7 @@ fn lease_buffer(buf: SecureBuf&, size: i64) -> i64 {
     if size <= 0 || size > 64 {
         return 1;
     }
-    core::wipe_slice(buf.mem);
+    crypto_securebuf_core::wipe_slice(buf.mem);
     buf.len = size;
     buf.leased = true;
     buf.wiped = false;
@@ -49,12 +49,12 @@ fn release_and_wipe(buf: SecureBuf&) -> i64 {
     if !buf.leased {
         return 3;
     }
-    core::wipe_slice(buf.mem);
+    crypto_securebuf_core::wipe_slice(buf.mem);
     buf.leased = false;
     buf.wiped = true;
     return 0;
 }
 
 fn verify_zeroed(buf: SecureBuf&) -> bool {
-    return core::is_all_zero(buf.mem);
+    return crypto_securebuf_core::is_all_zero(buf.mem);
 }
