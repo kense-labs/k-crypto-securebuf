@@ -2,7 +2,7 @@
   "scope": "敏感缓冲区生命周期管理（兼容传统与 PQC 密钥材料），支持有界租借、写入、释放清零 (zeroize) 并严格禁止释放后二次访问或双重释放。",
   "domain": "覆盖不同租借长度（0..65 字节）、释放后读/写拒绝与清零后全零验证共 32 组样本。",
   "mutant": [
-    "if buf.wiped || !buf.leased {",
-    "if buf.wiped && !buf.leased {"
+    "let inactive = buf.wiped || !buf.leased;",
+    "let inactive = false;"
   ]
 }

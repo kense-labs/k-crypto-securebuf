@@ -32,7 +32,8 @@ fn lease_buffer(buf: SecureBuf&, size: i64) -> i64 {
 }
 
 fn write_secret(buf: SecureBuf&, src: const u8[:]) -> i64 {
-    if buf.wiped || !buf.leased {
+    let inactive = buf.wiped || !buf.leased;
+    if inactive {
         return 3;
     }
     if src.len != buf.len {
@@ -49,7 +50,6 @@ fn release_and_wipe(buf: SecureBuf&) -> i64 {
         return 3;
     }
     core::wipe_slice(buf.mem);
-    buf.len = 0;
     buf.leased = false;
     buf.wiped = true;
     return 0;
