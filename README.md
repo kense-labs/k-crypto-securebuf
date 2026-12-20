@@ -1,6 +1,6 @@
 # k-crypto-securebuf
 
-K0339 · 敏感缓冲区生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0339 · 敏感缓冲区生命周期 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 敏感缓冲区生命周期管理（兼容传统与 PQC 密钥材料），支持有界租借、写入、释放清零 (zeroize) 并严格禁止释放后二次访问或双重释放。
 
@@ -11,7 +11,7 @@ K0339 · 敏感缓冲区生命周期 · **v0.1.0** · K `>=0.8.5` · [MIT](LICEN
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import crypto_securebuf;`：
 
 ```sh
-k add kense-labs/k-crypto-securebuf --version "^0.1.0"
+k add kense-labs/k-crypto-securebuf --version "^0.1.1"
 k lock
 k audit
 ```
