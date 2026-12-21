@@ -10,14 +10,14 @@ struct SecureBuf {
     wiped:  bool   = false,
 }
 
-fn securebuf_diagnostic(rc: i64) -> const u8[:] {
+inline fn securebuf_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_lease_size"; }
     if rc == 2 { return "already_leased"; }
     return "buffer_not_active_or_wiped";
 }
 
-fn lease_buffer(buf: SecureBuf&, size: i64) -> i64 {
+inline fn lease_buffer(buf: SecureBuf&, size: i64) -> i64 {
     if buf.leased {
         return 2;
     }
@@ -31,7 +31,7 @@ fn lease_buffer(buf: SecureBuf&, size: i64) -> i64 {
     return 0;
 }
 
-fn write_secret(buf: SecureBuf&, src: const u8[:]) -> i64 {
+inline fn write_secret(buf: SecureBuf&, src: const u8[:]) -> i64 {
     let inactive = buf.wiped || !buf.leased;
     if inactive {
         return 3;
@@ -40,12 +40,12 @@ fn write_secret(buf: SecureBuf&, src: const u8[:]) -> i64 {
         return 1;
     }
     for i in src.len {
-        buf.mem[i] = src[i];
+        buf.mem[(i) & 63] = src[i];
     }
     return 0;
 }
 
-fn release_and_wipe(buf: SecureBuf&) -> i64 {
+inline fn release_and_wipe(buf: SecureBuf&) -> i64 {
     if !buf.leased {
         return 3;
     }
@@ -55,6 +55,6 @@ fn release_and_wipe(buf: SecureBuf&) -> i64 {
     return 0;
 }
 
-fn verify_zeroed(buf: SecureBuf&) -> bool {
+inline fn verify_zeroed(buf: SecureBuf&) -> bool {
     return crypto_securebuf_core::is_all_zero(buf.mem);
 }
